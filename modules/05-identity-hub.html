@@ -1,0 +1,57 @@
+<article class="hud-card hud-card-featured" data-module="identity">
+  <div class="hud-card-header">
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]"></span>
+      <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-slate-200">EXECUTIVE DOSSIER</span>
+    </div>
+    <button type="button" onclick="openHudModal('identity')" class="hud-expand-btn">[ + EXPAND ]</button>
+  </div>
+
+  <!-- 35mm Film Strip Portrait Showcase -->
+  <div class="group relative my-2 overflow-hidden rounded-xl border border-amber-300/35 bg-black/70 shadow-[0_0_25px_rgba(251,191,36,0.16)]">
+    <img
+      src="kelvin-filmstrip.jpg"
+      alt="Kelvin Wong 35mm Silver Film Strip Portrait"
+      class="h-28 w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+    />
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent"></div>
+    <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/15"></div>
+    <span class="absolute bottom-1.5 left-2 rounded border border-white/15 bg-black/75 px-1.5 py-0.5 font-mono text-[8px] tracking-widest text-cyan-300">
+      ID // SGP-HQ
+    </span>
+    <span class="absolute bottom-1.5 right-2 rounded border border-amber-300/25 bg-black/75 px-1.5 py-0.5 font-mono text-[8px] tracking-widest text-amber-200">
+      35MM SILVER FILM
+    </span>
+  </div>
+
+  <!-- Identity Title & Executive Summary -->
+  <div class="text-center">
+    <h2 class="font-mono text-lg font-extrabold tracking-[0.14em] text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.2)]">
+      KELVIN WONG
+    </h2>
+    <p class="mt-0.5 font-mono text-[11px] font-semibold text-cyan-300">
+      Director &amp; Founder • PHE Solutions, K-Works
+    </p>
+    <div class="mt-2 rounded-lg border border-white/[0.08] bg-slate-950/65 px-2.5 py-2 font-mono text-[9.5px] leading-relaxed text-slate-300">
+      19+ Years Marine &amp; Offshore Heat Exchangers, Turnkey Skids &amp; Pressure Vessels. Merging Industrial Engineering, AI &amp; Digital Infrastructure.
+    </div>
+  </div>
+
+  <!-- Signature Dual Action Buttons -->
+  <div class="mt-auto flex flex-col gap-2 pt-2 font-mono">
+    <button
+      type="button"
+      onclick="downloadKelvinVCard()"
+      class="w-full rounded-lg bg-gradient-to-r from-rose-500 via-amber-500 to-cyan-400 py-2 text-[11px] font-extrabold tracking-[0.16em] text-slate-950 shadow-[0_0_20px_rgba(251,191,36,0.35)] transition hover:brightness-110 active:scale-[0.99]"
+    >
+      ⚡ DOWNLOAD VCARD
+    </button>
+    <button
+      type="button"
+      onclick="openVcardQrToken()"
+      class="w-full rounded-lg border border-white/20 bg-slate-950/80 py-1.5 text-[10px] font-bold tracking-[0.16em] text-slate-100 transition hover:border-cyan-400/60 hover:bg-cyan-950/35 hover:text-cyan-200"
+    >
+      REVEAL VCARD QR CODE
+    </button>
+  </div>
+</article>

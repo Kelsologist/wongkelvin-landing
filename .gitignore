@@ -1,8 +1,10 @@
-.DS_Store
-venv/
-__pycache__/
 node_modules/
-input.css
+.venv/
+venv/
+.DS_Store
 *.zip
-*.zip
-*.zip
+*.glb
+*.gltf
+*.step
+*.stp
+.wrangler/

@@ -1,0 +1,200 @@
+<article class="hud-card" data-module="mechanical">
+  <style>
+    @keyframes gearBarrelCW {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    @keyframes gearPinionCCW {
+      from { transform: rotate(360deg); }
+      to   { transform: rotate(0deg); }
+    }
+    @keyframes balanceOscillate {
+      0%, 100% { transform: rotate(-115deg); }
+      50%      { transform: rotate(115deg); }
+    }
+    @keyframes tourbillonCageSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .caliber-gear-slow {
+      transform-origin: 92px 92px;
+      animation: gearBarrelCW 64s linear infinite;
+    }
+    .caliber-gear-mid {
+      transform-origin: 152px 86px;
+      animation: gearPinionCCW 28s linear infinite;
+    }
+    .caliber-gear-center {
+      transform-origin: 120px 120px;
+      animation: gearBarrelCW 48s linear infinite;
+    }
+    .tourbillon-cage {
+      transform-origin: 120px 168px;
+      animation: tourbillonCageSpin 12s linear infinite;
+    }
+    .balance-wheel {
+      transform-origin: 120px 168px;
+      animation: balanceOscillate 0.45s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+  </style>
+
+  <div class="hud-card-header">
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]"></span>
+      <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-slate-200">SGP MECHANICAL</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="rounded border border-amber-400/30 bg-amber-950/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-amber-300">• 28,800 VPH</span>
+      <button type="button" onclick="openHudModal('mechanical')" class="hud-expand-btn">[ + EXPAND ]</button>
+    </div>
+  </div>
+
+  <!-- Skeletonized Clock-Tower Caliber K-01 Stage -->
+  <div class="relative my-auto flex flex-col items-center justify-center">
+    <div class="relative flex h-60 w-60 items-center justify-center">
+      <!-- Warm Horology Backlight -->
+      <div class="pointer-events-none absolute h-44 w-44 rounded-full bg-amber-500/12 blur-2xl"></div>
+      <div class="pointer-events-none absolute h-24 w-24 rounded-full bg-cyan-400/10 blur-xl"></div>
+
+      <svg class="h-full w-full drop-shadow-[0_10px_24px_rgba(0,0,0,0.75)]" viewBox="0 0 240 240" fill="none">
+        <defs>
+          <linearGradient id="brassGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fef08a" />
+            <stop offset="35%" stop-color="#f59e0b" />
+            <stop offset="75%" stop-color="#92400e" />
+            <stop offset="100%" stop-color="#fcd34d" />
+          </linearGradient>
+          <linearGradient id="titaniumBridge" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#475569" />
+            <stop offset="50%" stop-color="#1e293b" />
+            <stop offset="100%" stop-color="#0f172a" />
+          </linearGradient>
+          <linearGradient id="bluedSteel" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7dd3fc" />
+            <stop offset="50%" stop-color="#0284c7" />
+            <stop offset="100%" stop-color="#38bdf8" />
+          </linearGradient>
+          <radialGradient id="rubyJewel" cx="35%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fda4af" />
+            <stop offset="55%" stop-color="#e11d48" />
+            <stop offset="100%" stop-color="#881337" />
+          </radialGradient>
+        </defs>
+
+        <!-- Architectural Clock-Tower Bezel & Outer Railroad Track -->
+        <circle cx="120" cy="120" r="114" fill="#070b14" stroke="url(#brassGold)" stroke-width="2.4" />
+        <circle cx="120" cy="120" r="107" stroke="rgba(251, 191, 36, 0.35)" stroke-width="1" stroke-dasharray="1.5 4.1" />
+        <circle cx="120" cy="120" r="96" stroke="rgba(148, 163, 184, 0.25)" stroke-width="1" />
+
+        <!-- 12 Hour Index Markers & Roman Cardinal Numerals -->
+        <g stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round">
+          <line x1="168" y1="36.8" x2="163" y2="45.5" />
+          <line x1="203.2" y1="72" x2="194.5" y2="77" />
+          <line x1="203.2" y1="168" x2="194.5" y2="163" />
+          <line x1="168" y1="203.2" x2="163" y2="194.5" />
+          <line x1="72" y1="203.2" x2="77" y2="194.5" />
+          <line x1="36.8" y1="168" x2="45.5" y2="163" />
+          <line x1="36.8" y1="72" x2="45.5" y2="77" />
+          <line x1="72" y1="36.8" x2="77" y2="45.5" />
+        </g>
+        <g fill="#fef3c7" font-family="serif" font-size="11" font-weight="bold" text-anchor="middle">
+          <text x="120" y="33">XII</text>
+          <text x="208" y="124">III</text>
+          <text x="120" y="216">VI</text>
+          <text x="32" y="124">IX</text>
+        </g>
+
+        <!-- Layer 1: Upper-Left Mainspring Barrel Gear (92, 92) -->
+        <g class="caliber-gear-slow">
+          <circle cx="92" cy="92" r="32" stroke="url(#brassGold)" stroke-width="4" stroke-dasharray="4 2.5" />
+          <circle cx="92" cy="92" r="26" fill="rgba(15, 23, 42, 0.85)" stroke="#d97706" stroke-width="1.4" />
+          <line x1="66" y1="92" x2="118" y2="92" stroke="#f59e0b" stroke-width="2" />
+          <line x1="92" y1="66" x2="92" y2="118" stroke="#f59e0b" stroke-width="2" />
+          <line x1="74" y1="74" x2="110" y2="110" stroke="#f59e0b" stroke-width="1.5" />
+          <line x1="110" y1="74" x2="74" y2="110" stroke="#f59e0b" stroke-width="1.5" />
+          <circle cx="92" cy="92" r="7" fill="url(#brassGold)" />
+          <circle cx="92" cy="92" r="3.2" fill="url(#rubyJewel)" />
+        </g>
+
+        <!-- Layer 2: Upper-Right Third Wheel Gear (152, 86) -->
+        <g class="caliber-gear-mid">
+          <circle cx="152" cy="86" r="24" stroke="url(#brassGold)" stroke-width="3.5" stroke-dasharray="3.2 2.2" />
+          <circle cx="152" cy="86" r="18" fill="rgba(15, 23, 42, 0.85)" stroke="#fbbf24" stroke-width="1.2" />
+          <line x1="134" y1="86" x2="170" y2="86" stroke="#fbbf24" stroke-width="1.8" />
+          <line x1="152" y1="68" x2="152" y2="104" stroke="#fbbf24" stroke-width="1.8" />
+          <circle cx="152" cy="86" r="5.5" fill="url(#brassGold)" />
+          <circle cx="152" cy="86" r="2.6" fill="url(#rubyJewel)" />
+        </g>
+
+        <!-- Layer 3: Central Great Wheel (120, 120) -->
+        <g class="caliber-gear-center">
+          <circle cx="120" cy="120" r="46" stroke="url(#brassGold)" stroke-width="4.5" stroke-dasharray="5 3" stroke-opacity="0.85" />
+          <circle cx="120" cy="120" r="38" stroke="#b45309" stroke-width="1.2" />
+          <line x1="82" y1="120" x2="158" y2="120" stroke="#d97706" stroke-width="2.2" />
+          <line x1="120" y1="82" x2="120" y2="158" stroke="#d97706" stroke-width="2.2" />
+          <line x1="93" y1="93" x2="147" y2="147" stroke="#d97706" stroke-width="1.6" />
+          <line x1="147" y1="93" x2="93" y2="147" stroke="#d97706" stroke-width="1.6" />
+        </g>
+
+        <!-- Skeletonized Titanium Mainplate Bridge + Blued-Steel Screws -->
+        <path d="M 42 120 H 78 L 94 106 H 146 L 162 120 H 198 L 192 132 H 158 L 144 122 H 96 L 82 132 H 48 Z" fill="url(#titaniumBridge)" stroke="#64748b" stroke-width="1" />
+        <circle cx="56" cy="125" r="2.5" fill="#38bdf8" />
+        <circle cx="184" cy="125" r="2.5" fill="#38bdf8" />
+
+        <!-- Power Reserve Arc Indicator (Top 12 o'clock sub-scale) -->
+        <path d="M 96 54 A 34 34 0 0 1 144 54" stroke="rgba(56, 189, 248, 0.25)" stroke-width="3" stroke-linecap="round" />
+        <path d="M 96 54 A 34 34 0 0 1 136 49" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" />
+        <text x="120" y="65" fill="#67e8f9" font-family="monospace" font-size="6.5" text-anchor="middle" letter-spacing="1.5">72H RESERVE</text>
+
+        <!-- 6 O'Clock Flying Tourbillon Escapement & Oscillating Balance Wheel (120, 168) -->
+        <g>
+          <circle cx="120" cy="168" r="24" fill="rgba(5, 8, 16, 0.9)" stroke="url(#brassGold)" stroke-width="1.8" />
+          <!-- Rotating Tourbillon Cage -->
+          <g class="tourbillon-cage">
+            <polygon points="120,147 138,178 102,178" stroke="#38bdf8" stroke-width="1.2" fill="none" />
+            <circle cx="120" cy="147" r="1.8" fill="#7dd3fc" />
+            <circle cx="138" cy="178" r="1.8" fill="#7dd3fc" />
+            <circle cx="102" cy="178" r="1.8" fill="#7dd3fc" />
+          </g>
+          <!-- High-Beat Oscillating Gold Balance Wheel -->
+          <g class="balance-wheel">
+            <circle cx="120" cy="168" r="14" stroke="#fde047" stroke-width="2" stroke-dasharray="7 3" />
+            <line x1="106" y1="168" x2="134" y2="168" stroke="#fef08a" stroke-width="1.4" />
+          </g>
+          <!-- Tourbillon Upper Bridge & Central Ruby Capstone -->
+          <line x1="94" y1="168" x2="146" y2="168" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" />
+          <circle cx="120" cy="168" r="4" fill="url(#brassGold)" />
+          <circle cx="120" cy="168" r="2.2" fill="url(#rubyJewel)" />
+        </g>
+
+        <!-- Live Synchronized Cathedral Hands (120, 120) -->
+        <!-- Hour Hand -->
+        <g id="tower-hand-hour" style="transform-origin: 120px 120px;">
+          <polygon points="120,64 125,84 123,120 117,120 115,84" fill="url(#brassGold)" stroke="#fef9c3" stroke-width="0.9" />
+          <polygon points="120,71 122.5,84 120,108 117.5,84" fill="#38bdf8" fill-opacity="0.7" />
+        </g>
+
+        <!-- Minute Hand -->
+        <g id="tower-hand-minute" style="transform-origin: 120px 120px;">
+          <polygon points="120,38 123.5,64 122,120 118,120 116.5,64" fill="#f8fafc" stroke="#38bdf8" stroke-width="0.9" />
+          <line x1="120" y1="45" x2="120" y2="112" stroke="#0284c7" stroke-width="1.2" />
+        </g>
+
+        <!-- Sweeping Blued-Steel Seconds Hand -->
+        <g id="tower-hand-second" style="transform-origin: 120px 120px;">
+          <line x1="120" y1="142" x2="120" y2="30" stroke="#f43f5e" stroke-width="1.4" stroke-linecap="round" />
+          <circle cx="120" cy="136" r="3" fill="none" stroke="#f43f5e" stroke-width="1.3" />
+        </g>
+
+        <!-- Central Pinion Cap & Ruby -->
+        <circle cx="120" cy="120" r="6.5" fill="url(#brassGold)" stroke="#ffffff" stroke-width="0.8" />
+        <circle cx="120" cy="120" r="3" fill="url(#rubyJewel)" />
+      </svg>
+    </div>
+  </div>
+
+  <div class="hud-card-footer">
+    <span>CALIBER: K-01 TOURBILLON</span>
+    <span class="text-amber-300">SGP // UTC+8 SYNC</span>
+  </div>
+</article>

@@ -1,0 +1,168 @@
+<article class="hud-card" data-module="rsa-portal">
+  <style>
+    @keyframes cryptoKeyExtrudeSpin {
+      0%   { transform: perspective(750px) rotateX(12deg) rotateY(0deg); }
+      50%  { transform: perspective(750px) rotateX(16deg) rotateY(180deg); }
+      100% { transform: perspective(750px) rotateX(12deg) rotateY(360deg); }
+    }
+    @keyframes orbitHaloSpin {
+      from { transform: rotateX(76deg) rotateZ(0deg); }
+      to   { transform: rotateX(76deg) rotateZ(360deg); }
+    }
+    @keyframes prismPulse {
+      0%, 100% { opacity: 0.85; }
+      50%      { opacity: 1; }
+    }
+    .key-3d-rig {
+      transform-style: preserve-3d;
+      animation: cryptoKeyExtrudeSpin 10s linear infinite;
+    }
+    .key-3d-rig:hover {
+      animation-duration: 3.5s;
+    }
+    .key-layer-front { transform: translateZ(6px); }
+    .key-layer-mid1  { transform: translateZ(2px); opacity: 0.85; }
+    .key-layer-mid2  { transform: translateZ(-2px); opacity: 0.65; }
+    .key-layer-back  { transform: translateZ(-6px); opacity: 0.45; }
+    .key-equator-ring {
+      animation: orbitHaloSpin 14s linear infinite;
+    }
+    .key-prism-core {
+      animation: prismPulse 2.6s ease-in-out infinite;
+    }
+  </style>
+
+  <div class="hud-card-header">
+    <div>
+      <div class="font-mono text-[9px] tracking-[0.18em] text-slate-400">SECURE HANDSHAKE GATEWAY</div>
+      <div class="mt-0.5 flex items-center gap-1.5 font-mono text-[11px] font-bold tracking-[0.16em] text-cyan-300">
+        <span class="h-2 w-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+        <span>RSA KEY PORTAL</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="h-2.5 w-2.5 rounded-full bg-cyan-300 shadow-[0_0_10px_#67e8f9]"></span>
+      <button type="button" onclick="openHudModal('rsa-portal')" class="hud-expand-btn">[ + EXPAND ]</button>
+    </div>
+  </div>
+
+  <!-- Extruded 3D Cyan/White/Blue Holographic Key Stage -->
+  <div class="relative my-2 flex flex-1 flex-col items-center justify-center overflow-hidden rounded-xl border border-cyan-400/25 bg-gradient-to-b from-sky-950/35 via-slate-950/90 to-slate-950 p-2.5">
+    <!-- Subtle Blueprint Grid & Glacial Backlight -->
+    <div class="pointer-events-none absolute inset-0 opacity-20" style="background-image: linear-gradient(rgba(125,211,252,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(125,211,252,0.3) 1px, transparent 1px); background-size: 16px 16px;"></div>
+    <div class="pointer-events-none absolute h-32 w-32 rounded-full bg-sky-400/20 blur-2xl"></div>
+    <div class="pointer-events-none absolute h-16 w-16 rounded-full bg-white/15 blur-xl"></div>
+
+    <!-- Top Controls -->
+    <div class="absolute left-2.5 top-2 z-20 flex items-center gap-1.5 rounded border border-sky-400/35 bg-slate-950/80 px-1.5 py-0.5 font-mono text-[8px] tracking-widest text-sky-200">
+      <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+      <span>LOCK_AUTH_01</span>
+    </div>
+    <button type="button" onclick="verifyRsaHandshake()" class="absolute right-2.5 top-2 z-20 rounded border border-cyan-300/45 bg-cyan-950/50 px-2 py-0.5 font-mono text-[8px] font-bold tracking-wider text-cyan-200 transition hover:bg-cyan-300 hover:text-slate-950">
+      ⚡ VERIFY KEY
+    </button>
+
+    <!-- Single Sleek Equatorial Orbit Ring (No Butterfly Wings) -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center" style="perspective: 750px;">
+      <div class="key-equator-ring h-36 w-36 rounded-full border border-dashed border-sky-300/45 shadow-[0_0_16px_rgba(56,189,248,0.3)]"></div>
+    </div>
+
+    <!-- Multi-Layer Extruded 3D Key Rig -->
+    <div class="key-3d-rig relative z-10 flex h-40 w-40 items-center justify-center cursor-pointer" title="Hover to accelerate 3D spin">
+
+      <!-- Extrusion Back Layer (Deep Sapphire Blue) -->
+      <svg class="key-layer-back absolute h-40 w-40" viewBox="0 0 160 160" fill="none">
+        <polygon points="80,10 108,38 80,66 52,38" fill="#1e3a8a" stroke="#3b82f6" stroke-width="1.5" />
+        <rect x="75" y="64" width="10" height="78" rx="3" fill="#1e3a8a" />
+        <path d="M 85 104 H 104 V 114 H 94 V 121 H 107 V 136 H 85 Z" fill="#1e3a8a" />
+      </svg>
+
+      <!-- Extrusion Mid Layer 2 (Cobalt Cyan) -->
+      <svg class="key-layer-mid2 absolute h-40 w-40" viewBox="0 0 160 160" fill="none">
+        <polygon points="80,10 108,38 80,66 52,38" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5" />
+        <rect x="75" y="64" width="10" height="78" rx="3" fill="#0369a1" />
+        <path d="M 85 104 H 104 V 114 H 94 V 121 H 107 V 136 H 85 Z" fill="#0369a1" />
+      </svg>
+
+      <!-- Extrusion Mid Layer 1 (Electric Sky Blue) -->
+      <svg class="key-layer-mid1 absolute h-40 w-40" viewBox="0 0 160 160" fill="none">
+        <polygon points="80,10 108,38 80,66 52,38" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5" />
+        <rect x="75" y="64" width="10" height="78" rx="3" fill="#0284c7" />
+        <path d="M 85 104 H 104 V 114 H 94 V 121 H 107 V 136 H 85 Z" fill="#0284c7" />
+      </svg>
+
+      <!-- Primary Front Face (Glacial White & Luminous Cyan Bevel) -->
+      <svg class="key-layer-front relative h-40 w-40 drop-shadow-[0_0_16px_rgba(125,211,252,0.65)]" viewBox="0 0 160 160" fill="none">
+        <defs>
+          <linearGradient id="iceCyanMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="35%" stop-color="#bae6fd" />
+            <stop offset="70%" stop-color="#0ea5e9" />
+            <stop offset="100%" stop-color="#e0f2fe" />
+          </linearGradient>
+          <linearGradient id="sapphireShaft" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="45%" stop-color="#38bdf8" />
+            <stop offset="100%" stop-color="#0369a1" />
+          </linearGradient>
+          <linearGradient id="whitePrism" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#7dd3fc" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+        </defs>
+
+        <!-- Octagonal Key Bow -->
+        <polygon points="80,10 108,38 80,66 52,38" fill="url(#iceCyanMetal)" stroke="#ffffff" stroke-width="1.4" />
+        <!-- Recessed Sapphire Chamber -->
+        <polygon points="80,18 100,38 80,58 60,38" fill="#061224" stroke="#38bdf8" stroke-width="1.2" />
+
+        <!-- Faceted White-Cyan Crystal Core -->
+        <g class="key-prism-core">
+          <polygon points="80,24 93,38 80,52 67,38" fill="url(#whitePrism)" stroke="#ffffff" stroke-width="1" />
+          <polygon points="80,24 86,38 80,52 74,38" fill="#ffffff" fill-opacity="0.55" />
+        </g>
+
+        <!-- Machined Collar Rings -->
+        <rect x="70" y="64" width="20" height="5" rx="2" fill="url(#iceCyanMetal)" stroke="#ffffff" stroke-width="0.7" />
+        <rect x="72" y="71" width="16" height="3.5" rx="1.5" fill="#7dd3fc" />
+
+        <!-- Extruded Cylindrical Shaft with Specular Highlight -->
+        <rect x="75" y="75" width="10" height="67" rx="3" fill="url(#sapphireShaft)" stroke="#bae6fd" stroke-width="1" />
+        <line x1="78" y1="77" x2="78" y2="139" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+
+        <!-- Precision Cryptographic Bit Teeth -->
+        <path d="M 85 103 H 104 L 107 107 V 114 H 94 V 121 H 108 V 133 L 104 137 H 85 Z" fill="url(#iceCyanMetal)" stroke="#ffffff" stroke-width="1.1" stroke-linejoin="round" />
+        <circle cx="98" cy="128" r="2" fill="#0284c7" stroke="#ffffff" stroke-width="0.8" />
+
+        <!-- Chamfered Tip -->
+        <polygon points="75,142 85,142 80,150" fill="#bae6fd" stroke="#ffffff" stroke-width="0.8" />
+      </svg>
+    </div>
+
+    <!-- Bottom Telemetry Pill -->
+    <div id="rsa-handshake-status" class="absolute bottom-1.5 right-2.5 z-20 rounded border border-sky-400/35 bg-slate-950/85 px-1.5 py-0.5 font-mono text-[8px] text-sky-200">
+      FP: 0x8A4F...92C1
+    </div>
+  </div>
+
+  <!-- Aion Timestamp Authority QR Portal Link -->
+  <a href="https://rsa.wongkelvin.com" target="_blank" rel="noopener" class="group flex items-center gap-3 rounded-xl border border-cyan-400/30 bg-gradient-to-r from-sky-950/35 via-slate-950/85 to-cyan-950/30 p-2.5 transition hover:border-cyan-300/65 hover:bg-sky-950/35">
+    <div class="h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-cyan-300/50 bg-white p-0.5 shadow-[0_0_12px_rgba(56,189,248,0.3)]">
+      <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=https://rsa.wongkelvin.com" alt="RSA Portal QR" class="h-full w-full object-contain" />
+    </div>
+    <div class="min-w-0 flex-1 font-mono">
+      <div class="flex items-center justify-between">
+        <span class="text-[8px] font-bold tracking-widest text-cyan-300">AION TIMESTAMP AUTHORITY</span>
+        <span class="text-[8px] text-white transition group-hover:translate-x-0.5">↗</span>
+      </div>
+      <div class="truncate text-xs font-bold tracking-wider text-white group-hover:text-cyan-200">RSA.WONGKELVIN.COM</div>
+      <div class="truncate text-[9px] text-slate-400">RFC 3161 PKI Verified Handshake</div>
+    </div>
+  </a>
+
+  <div class="hud-card-footer mt-2">
+    <span>WONG_K_IDENT_8892</span>
+    <span class="text-cyan-300">PROT: RSA-4096 // 3D</span>
+  </div>
+</article>

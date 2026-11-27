@@ -1,0 +1,125 @@
+<article class="hud-card" data-module="astrolabe">
+  <div class="hud-card-header">
+    <div class="flex items-center gap-2">
+      <span class="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+      <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-slate-200">TEMPORAL ASTROLABE</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span class="rounded border border-emerald-400/30 bg-emerald-950/50 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-emerald-300">• TSA LOCKED</span>
+      <button type="button" onclick="openHudModal('astrolabe')" class="hud-expand-btn">[ + EXPAND ]</button>
+    </div>
+  </div>
+
+  <!-- Full-Stage Celestial Astrolabe Instrument -->
+  <div class="relative my-auto flex flex-col items-center justify-center">
+    <div class="relative flex h-56 w-56 items-center justify-center">
+      <!-- Layered Nebula Backlight -->
+      <div class="pointer-events-none absolute h-40 w-40 rounded-full bg-cyan-400/15 blur-2xl"></div>
+      <div class="pointer-events-none absolute h-24 w-24 rounded-full bg-emerald-400/15 blur-xl"></div>
+
+      <svg class="h-full w-full" viewBox="0 0 240 240" fill="none">
+        <defs>
+          <filter id="astroNeon" x="-25%" y="-25%" width="150%" height="150%">
+            <feGaussianBlur stdDeviation="3" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <linearGradient id="cyanArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#67e8f9" />
+            <stop offset="100%" stop-color="#0284c7" />
+          </linearGradient>
+          <linearGradient id="emeraldArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6ee7b7" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+          <linearGradient id="crimsonArcGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fda4af" />
+            <stop offset="100%" stop-color="#e11d48" />
+          </linearGradient>
+        </defs>
+
+        <!-- Outer Rotating Celestial Horizon & Degree Ring -->
+        <g style="transform-origin: 120px 120px; animation: compassSpinCW 80s linear infinite;">
+          <circle cx="120" cy="120" r="114" stroke="rgba(34, 211, 238, 0.35)" stroke-width="1.2" stroke-dasharray="3 5" />
+          <circle cx="120" cy="120" r="106" stroke="rgba(148, 163, 184, 0.18)" stroke-width="1" />
+          <!-- 12 Celestial Sector Ticks -->
+          <g stroke="#38bdf8" stroke-width="1.5" stroke-opacity="0.7">
+            <line x1="120" y1="3" x2="120" y2="13" />
+            <line x1="178.5" y1="18.7" x2="173.5" y2="27.3" />
+            <line x1="221.3" y1="61.5" x2="212.7" y2="66.5" />
+            <line x1="237" y1="120" x2="227" y2="120" />
+            <line x1="221.3" y1="178.5" x2="212.7" y2="173.5" />
+            <line x1="178.5" y1="221.3" x2="173.5" y2="212.7" />
+            <line x1="120" y1="237" x2="120" y2="227" />
+            <line x1="61.5" y1="221.3" x2="66.5" y2="212.7" />
+            <line x1="18.7" y1="178.5" x2="27.3" y2="173.5" />
+            <line x1="3" y1="120" x2="13" y2="120" />
+            <line x1="18.7" y1="61.5" x2="27.3" y2="66.5" />
+            <line x1="61.5" y1="18.7" x2="66.5" y2="27.3" />
+          </g>
+        </g>
+
+        <!-- Counter-Rotating Astrolabe Rete (Offset Eccentric Ring) -->
+        <g style="transform-origin: 120px 120px; animation: compassSpinCCW 45s linear infinite;">
+          <circle cx="120" cy="113" r="95" stroke="rgba(251, 191, 36, 0.28)" stroke-width="1" stroke-dasharray="8 6 2 6" />
+          <polygon points="120,25 202,165 38,165" stroke="rgba(34, 211, 238, 0.14)" stroke-width="1" fill="none" />
+        </g>
+
+        <!-- Precision Crosshair Sightlines -->
+        <line x1="120" y1="18" x2="120" y2="222" stroke="rgba(34, 211, 238, 0.12)" stroke-width="1" />
+        <line x1="18" y1="120" x2="222" y2="120" stroke="rgba(34, 211, 238, 0.12)" stroke-width="1" />
+
+        <!-- High-Luminance Plasma Orbital Arcs -->
+        <g transform="rotate(-90 120 120)" filter="url(#astroNeon)">
+          <!-- Hours Ring (r=86, C=540) -->
+          <circle cx="120" cy="120" r="86" stroke="rgba(34, 211, 238, 0.14)" stroke-width="7.5" />
+          <circle id="astro-hr" cx="120" cy="120" r="86" stroke="url(#cyanArcGrad)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="540" stroke-dashoffset="135" />
+
+          <!-- Minutes Ring (r=66, C=415) -->
+          <circle cx="120" cy="120" r="66" stroke="rgba(52, 211, 153, 0.14)" stroke-width="7.5" />
+          <circle id="astro-min" cx="120" cy="120" r="66" stroke="url(#emeraldArcGrad)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="415" stroke-dashoffset="105" />
+
+          <!-- Seconds Ring (r=46, C=289) -->
+          <circle cx="120" cy="120" r="46" stroke="rgba(244, 63, 94, 0.16)" stroke-width="7.5" />
+          <circle id="astro-sec" cx="120" cy="120" r="46" stroke="url(#crimsonArcGrad)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="289" stroke-dashoffset="75" />
+        </g>
+
+        <!-- Core Horizon & Singularity Beacon -->
+        <circle cx="120" cy="120" r="26" stroke="rgba(244, 63, 94, 0.45)" stroke-width="1.2" stroke-dasharray="4 3" />
+        <circle cx="120" cy="120" r="14" fill="rgba(244, 63, 94, 0.15)" stroke="#fb7185" stroke-width="1" />
+        <circle cx="120" cy="120" r="6.5" fill="#f43f5e" filter="url(#astroNeon)" />
+        <circle cx="120" cy="120" r="2.5" fill="#ffffff" />
+      </svg>
+    </div>
+
+    <!-- Digital Chronometer + Epoch Telemetry -->
+    <div class="-mt-1 flex items-baseline gap-1.5 font-mono">
+      <span id="astrolabe-digital" class="text-2xl font-bold tracking-[0.22em] text-cyan-200 drop-shadow-[0_0_14px_rgba(34,211,238,0.65)]">
+        20:22:00
+      </span>
+      <span id="astrolabe-ms" class="text-xs font-bold text-emerald-400">.00</span>
+    </div>
+    <div id="astrolabe-epoch" class="font-mono text-[9px] tracking-[0.16em] text-slate-400">
+      UNIX: 1795695720 // SGT UTC+8
+    </div>
+  </div>
+
+  <!-- Cryptographic Timestamp Seal Box -->
+  <div class="rounded-xl border border-emerald-400/30 bg-gradient-to-r from-emerald-950/45 via-slate-950/85 to-cyan-950/35 px-3 py-2 font-mono text-[10px] shadow-inner">
+    <div class="flex items-center justify-between">
+      <span class="text-emerald-400">ENDPOINT: <strong class="text-white">rsa.wongkelvin.com/tsa</strong></span>
+      <button
+        type="button"
+        onclick="pulseTsaStamp()"
+        class="rounded border border-emerald-400/40 bg-emerald-500/20 px-2 py-0.5 text-[8px] font-bold tracking-wider text-emerald-200 transition hover:bg-emerald-400 hover:text-slate-950"
+      >
+        ↻ STAMP
+      </button>
+    </div>
+    <div id="tsa-hash-line" class="mt-1 truncate text-[9px] text-slate-300">
+      BLOCK #179569572 // HASH: 0x8A4F92C1... // VERIFIED
+    </div>
+  </div>
+</article>

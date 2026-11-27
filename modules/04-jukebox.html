@@ -1,0 +1,82 @@
+<article class="hud-card" data-module="jukebox">
+  <style>
+    @keyframes eqIdleBreath {
+      0%, 100% { transform: scaleY(0.88); }
+      50%      { transform: scaleY(1.06); }
+    }
+    .eq-col {
+      transform-origin: bottom;
+      transition: height 0.12s ease-out, filter 0.2s ease;
+    }
+    .eq-idle .eq-col {
+      animation: eqIdleBreath 2.8s ease-in-out infinite;
+    }
+    .eq-idle .eq-col:nth-child(odd) {
+      animation-delay: 0.7s;
+    }
+  </style>
+
+  <div class="hud-card-header">
+    <div class="flex items-center gap-2">
+      <span class="font-mono text-[11px] font-bold tracking-[0.18em] text-slate-200">♫ JUKEBOX REVERB</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="audio-status-badge" class="rounded border border-rose-400/30 bg-rose-950/40 px-1.5 py-0.5 font-mono text-[9px] font-semibold text-rose-300">• STANDBY</span>
+      <button type="button" onclick="openHudModal('jukebox')" class="hud-expand-btn">[ + EXPAND ]</button>
+    </div>
+  </div>
+
+  <!-- DSP Sub-Telemetry Strip -->
+  <div class="mt-1.5 flex items-center justify-between font-mono text-[9px] text-slate-400">
+    <span>DSP: <strong class="text-cyan-300">SPATIAL LPCM</strong></span>
+    <span id="audio-db-meter" class="text-slate-500">-∞ dBFS</span>
+    <span>24-BIT / 96kHz</span>
+  </div>
+
+  <!-- Illuminated Spectrum Analyzer Chamber -->
+  <div class="relative my-2 flex flex-1 flex-col justify-between overflow-hidden rounded-xl border border-cyan-400/20 bg-gradient-to-b from-slate-900/75 via-slate-950/90 to-black px-3 pt-4 pb-2.5">
+    <!-- Subtle dB Grid Lines -->
+    <div class="pointer-events-none absolute inset-x-3 top-6 border-b border-dashed border-white/[0.06]"></div>
+    <div class="pointer-events-none absolute inset-x-3 top-14 border-b border-dashed border-white/[0.06]"></div>
+    <div class="pointer-events-none absolute inset-x-3 top-22 border-b border-dashed border-white/[0.06]"></div>
+
+    <!-- 12-Band Neon Equalizer Columns -->
+    <div id="eq-bars-container" class="eq-idle relative z-10 my-auto flex h-32 items-end justify-between gap-1.5 px-1">
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-cyan-600 to-cyan-300 shadow-[0_0_12px_rgba(34,211,238,0.65)]" style="height: 68%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-sky-600 to-sky-300 shadow-[0_0_12px_rgba(56,189,248,0.6)]" style="height: 82%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-indigo-600 to-indigo-300 shadow-[0_0_12px_rgba(129,140,248,0.6)]" style="height: 48%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-fuchsia-600 to-pink-400 shadow-[0_0_12px_rgba(236,72,153,0.65)]" style="height: 40%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-rose-600 to-rose-400 shadow-[0_0_12px_rgba(244,63,94,0.65)]" style="height: 58%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-amber-600 to-amber-300 shadow-[0_0_12px_rgba(251,191,36,0.65)]" style="height: 74%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-emerald-600 to-emerald-300 shadow-[0_0_12px_rgba(52,211,153,0.65)]" style="height: 62%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-teal-600 to-teal-300 shadow-[0_0_12px_rgba(45,212,191,0.6)]" style="height: 45%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-orange-600 to-orange-300 shadow-[0_0_12px_rgba(251,146,60,0.6)]" style="height: 36%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-violet-600 to-violet-300 shadow-[0_0_12px_rgba(167,139,250,0.6)]" style="height: 50%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-cyan-600 to-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.6)]" style="height: 32%"></div>
+      <div class="eq-col w-2 rounded-full bg-gradient-to-t from-sky-600 to-white shadow-[0_0_12px_rgba(125,211,252,0.6)]" style="height: 24%"></div>
+    </div>
+
+    <!-- Frequency Scale & Track Readout -->
+    <div class="relative z-10 mt-2 border-t border-white/10 pt-1.5 font-mono">
+      <div class="flex justify-between text-[8px] text-slate-500">
+        <span>60Hz</span><span>170Hz</span><span>400Hz</span><span>1kHz</span><span>3kHz</span><span>8kHz</span><span>16kHz</span>
+      </div>
+      <div class="mt-1.5 flex items-center justify-between">
+        <span id="jukebox-track-name" class="truncate text-xs font-bold tracking-wide text-slate-100">Ethereal_Waves.wav</span>
+        <span id="jukebox-track-key" class="rounded bg-white/5 px-1.5 py-0.5 text-[8px] text-cyan-300">174 Hz • SOLFEGGIO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Transport Deck Controls -->
+  <div class="flex items-center justify-between gap-2 pt-0.5 font-mono">
+    <div class="flex items-center gap-1.5">
+      <button type="button" onclick="cycleJukeboxTrack(-1)" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-[10px] text-slate-300 transition hover:border-cyan-400/50 hover:text-white" title="Previous Preset">⏮</button>
+      <button type="button" id="toggle-synth-btn" onclick="toggleAmbientSynth()" class="rounded-lg border border-cyan-400/40 bg-cyan-950/50 px-3.5 py-1.5 text-[10px] font-bold tracking-wider text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.2)] transition hover:bg-cyan-400 hover:text-slate-950">
+        ▶ PLAY SYNTH
+      </button>
+      <button type="button" onclick="cycleJukeboxTrack(1)" class="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1.5 text-[10px] text-slate-300 transition hover:border-cyan-400/50 hover:text-white" title="Next Preset">⏭</button>
+    </div>
+    <span class="text-[9px] tracking-wider text-rose-400/90">STUDIO DSP ↗</span>
+  </div>
+</article>
